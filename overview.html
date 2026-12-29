@@ -1,342 +1,342 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>20-80 Layout with Tables</title>
-    <style>
-        body, html { height: 100vh; margin: 0; display: flex; flex-direction: column; font-family: 'Cambria', serif; }
-        .top { 
-            height: 20vh; 
-            background: #f0f0f0; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-weight: bold; 
-            border-bottom: 2px solid #ccc; 
-            position: relative; /* बटन को पोजीशन देने के लिए */
-        }
-        
-        /* --- RIGHT CORNER BUTTONS CONTAINER --- */
-        .header-buttons {
-            position: absolute;
-            right: 25px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            z-index: 10;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OVERVIEW - Single Page</title>
+  <style>
+    * { box-sizing: border-box; }
 
-        /* --- PDF & BACK BUTTON STYLING --- */
-        .action-btn {
-            background-color: #dc3545;
-            color: #ffffff;
-            border: 2px solid #a71d2a;
-            border-radius: 6px;
-            padding: 6px 14px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-            transition: background-color 0.2s ease, transform 0.2s ease;
-            white-space: nowrap;
-        }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: 'Cambria', Georgia, serif;
+      background: linear-gradient(135deg, #dbeafe 0%, #f1f5f9 100%);
+      color: #0f172a;
+    }
 
-        .action-btn.pdf-btn {
-            background-color: #dc3545;
-            border-color: #a71d2a;
-        }
-        .action-btn.pdf-btn:hover {
-            background-color: #a71d2a;
-            transform: scale(1.05);
-        }
+    .page-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px 18px 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      border: 1px solid #cbd5e1;
+    }
 
-        .action-btn.back-btn {
-            background-color: #1f51ff;
-            border-color: #001f3f;
-        }
-        .action-btn.back-btn:hover {
-            background-color: #0035bd;
-            transform: scale(1.05);
-        }
+    .page-banner {
+      text-align: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #0284c7;
+    }
 
-        .bottom { height: 80vh; display: flex; gap: 20px; padding: 20px; box-sizing: border-box; }
-        .box { flex: 1; border: 1px solid #ccc; overflow-y: auto; padding: 10px; background: #fafafa; display: flex; flex-direction: column; gap: 15px; }
-        
-        table { 
-            width: 100%; 
-            border-collapse: separate; 
-            border-spacing: 0 6px; 
-            table-layout: fixed; 
-            margin-bottom: 15px; 
-        }
-        
-        th, td { 
-            border: 1px solid #ccc; 
-            padding: 8px; 
-            text-align: center; 
-            word-wrap: break-word; 
-            text-transform: uppercase; 
-        }
-        
-        th { 
-            background: #007bff; 
-            color: #fff; 
-            border-radius: 8px; 
-        }
+    .page-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0c4a6e;
+      letter-spacing: 0.6px;
+    }
 
-        tr:not(:first-child) td:first-child {
-            border-left: 1px solid #ccc;
-            border-top-left-radius: 6px;
-            border-bottom-left-radius: 6px;
-        }
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0369a1;
+      letter-spacing: 0.4px;
+    }
 
-        tr:not(:first-child) {
-            background-color: #ffffff;
-        }
-    </style>
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 15px;
+      font-family: 'Cambria', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-pdf { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .btn-back { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+
+    .status {
+      font-size: 11.5px;
+      color: #475569;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .sections-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #94a3b8;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+    }
+
+    .section-head {
+      background: linear-gradient(90deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.7px;
+      font-size: 12.5px;
+      padding: 6px 10px;
+    }
+
+    table.sec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      table-layout: fixed;
+    }
+
+    table.sec-table th,
+    table.sec-table td {
+      border-top: 1px solid #cbd5e1;
+      border-left: 1px solid #cbd5e1;
+      padding: 5.5px 9px;
+      word-wrap: break-word;
+      vertical-align: middle;
+    }
+
+    table.sec-table th:first-child,
+    table.sec-table td:first-child {
+      border-left: none;
+    }
+
+    .sno { width: 64px; text-align: center; font-weight: 700; background: #f8fafc; color: #0369a1; }
+    .item { width: 39%; font-weight: 700; color: #1e293b; }
+    .desc { text-align: center; color: #0f172a; }
+
+    .sub-hdr th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    tbody tr:nth-child(even) td:not(.sno) {
+      background: #f8fafc;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11.5pt;
+      }
+
+      .page-box {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .page-banner {
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page-title { font-size: 18pt; }
+      .page-subtitle { font-size: 13pt; }
+
+      .toolbar,
+      .status {
+        display: none !important;
+      }
+
+      .sections-wrap {
+        gap: 10px;
+      }
+
+      .section-card {
+        border-radius: 8px;
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .section-head {
+        font-size: 11pt;
+        padding: 5px 8px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table.sec-table {
+        font-size: 10.5pt;
+      }
+
+      table.sec-table th,
+      table.sec-table td {
+        padding: 4.5px 7px;
+      }
+
+      table.sec-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .sub-hdr th {
+        font-size: 10pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="page-box">
+    <header class="page-banner">
+      <h1 class="page-title">COMBIND RUNNING ROOM - OVERVIEW</h1>
+      <p class="page-subtitle">SOUTH EAST CENRAL RAILWAY  - SHAHDOL</p>
+    </header>
 
-    <!-- ऊपर का 20% भाग -->
-    <div class="top">
-        <span>ऊपर का 20% भाग (Header Section)</span>
-        
-        <!-- दाईं ओर PDF और BACK बटन का ग्रुप -->
-        <div class="header-buttons">
-            <!-- PDF Download Button -->
-            <a href="https://docs.google.com/spreadsheets/d/1GhaamtMtiFguLwsDbttYZHe5tLNV9RNwqmsX_vkQSoc/export?format=pdf&gid=1973573815&range=A1:D64" 
-               class="action-btn pdf-btn" 
-               target="_blank" 
-               title="Download Range A1:D64 as PDF">
-                📄 DOWNLOAD PDF
-            </a>
-
-            <!-- Back Button to Index / Form Page -->
-            <a href="index.html" 
-               class="action-btn back-btn" 
-               title="Go back to Index / Booking Status">
-                ⬅️ BACK
-            </a>
-        </div>
+    <div class="toolbar">
+      <button type="button" class="btn btn-pdf" onclick="window.print()">📄 DOWNLOAD PDF</button>
+      <button type="button" class="btn btn-back" onclick="handleBack()">⬅️ BACK</button>
     </div>
 
-    <!-- नीचे का 80% भाग -->
-    <div class="bottom">
-        
-        <!-- पहला बॉक्स जिसमें बाईं ओर की चारों टेबल होंगी -->
-        <div class="box">
-            <!-- पहली टेबल (Overview - A2:D9) -->
-            <table id="sheetTable">
-                <colgroup>
-                    <col style="width: 10%;">
-                    <col style="width: 40%;">
-                    <col style="width: 50%;">
-                </colgroup>
-                <tr>
-                    <th colspan="3">OVERVIEW</th>
-                </tr>
-            </table>
+    <div id="status" class="status">Loading OVERVIEW data...</div>
 
-            <!-- दूसरी टेबल (OCCUPENCY DETAILS - A12:D15) -->
-            <table id="occupancyTable">
-                <colgroup>
-                    <col style="width: 10%;">
-                    <col style="width: 40%;">
-                    <col style="width: 50%;">
-                </colgroup>
-                <tr>
-                    <th colspan="3">OCCUPENCY DETAILS</th>
-                </tr>
-            </table>
+    <div id="sectionsWrap" class="sections-wrap"></div>
+  </div>
 
-            <!-- तीसरी टेबल (MONTHLY AVRAGE MEALS - A18:D20) -->
-            <table id="monthlyAvrageMealsTable">
-                <colgroup>
-                    <col style="width: 10%;">
-                    <col style="width: 40%;">
-                    <col style="width: 50%;">
-                </colgroup>
-                <tr>
-                    <th colspan="3">MONTHLY AVRAGE MEALS</th>
-                </tr>
-            </table>
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx7TdtvqCkj1-v_CG97LcKnf6GDZjM7QfOnYnqxv3-JI1AkyPpd3gFXtMBDouTvCxWpUQ/exec';
 
-            <!-- चौथी टेबल (INSPECTION & DUES DATE) -->
-            <table id="inspectionDuesDate">
-                <colgroup>
-                    <col style="width: 10%;">
-                    <col style="width: 40%;">
-                    <col style="width: 25%;">
-                    <col style="width: 25%;">
-                </colgroup>
-                <tr>
-                    <th colspan="4">INSPECTION & DUES DATE</th>
-                </tr>
-            </table>
-        </div>
+    function handleBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
 
-        <!-- दाईं ओर का बॉक्स जिसमें दोनों टेबल्स होंगी -->
-        <div class="box">
-            <table id="rightTable">
-                <colgroup>
-                    <col style="width: 10%;">
-                    <col style="width: 40%;">
-                    <col style="width: 25%;">
-                    <col style="width: 25%;">
-                </colgroup>
-                <tr>
-                    <th colspan="4">AMENITIES & FACILITIES</th>
-                </tr>
-            </table>
+    function isEmptyRow(row) {
+      return !row || row.every(v => v === null || v === undefined || String(v).trim() === '');
+    }
 
-            <table id="rightTable2">
-                <colgroup>
-                    <col style="width: 10%;">
-                    <col style="width: 40%;">
-                    <col style="width: 25%;">
-                    <col style="width: 25%;">
-                </colgroup>
-                <tr>
-                    <th colspan="4">CONTACT NO.</th>
-                </tr>
-            </table>
-        </div>
-    </div>
+    function isHeaderLikeRow(row) {
+      const c0 = String(row[0] ?? '').trim().toUpperCase();
+      const c1 = String(row[1] ?? '').trim().toUpperCase();
+      const c2 = String(row[2] ?? '').trim().toUpperCase();
+      return c0 === 'S.NO.' || c0 === 'S.NO' || (c1 === 'ITEMS' && c2 === 'DESCRIPTION');
+    }
 
-    <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbyRJ4mnFgtEiW4ukVYUfxrGYpfmAmVm0ZDOjMMykWwDBcuXpPdiu2T9IjTMLfVjply7_A/exec';
+    function createSectionCard(title, rows, isInspection = false) {
+      const card = document.createElement('div');
+      card.className = 'section-card';
 
-        // तारीख को सही फॉर्मेट में बदलने का फंक्शन
-        function formatDate(value, formatType = 'mmm-yyyy') {
-            if (typeof value === 'string' && value.match(/^\d{4}-\d{2}-\d{2}T/)) {
-                let date = new Date(value);
-                if (!isNaN(date.getTime())) {
-                    if (formatType === 'mmm-yyyy') {
-                        let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-                        let mmm = months[date.getMonth()];
-                        let yyyy = date.getFullYear();
-                        return mmm + "-" + yyyy; 
-                    } else if (formatType === 'dd-mm-yyyy') {
-                        let dd = String(date.getDate()).padStart(2, '0');
-                        let mm = String(date.getMonth() + 1).padStart(2, '0');
-                        let yyyy = date.getFullYear();
-                        return `${dd}-${mm}-${yyyy}`;
-                    }
-                }
-            }
-            return value;
+      const head = document.createElement('div');
+      head.className = 'section-head';
+      head.textContent = title;
+      card.appendChild(head);
+
+      const table = document.createElement('table');
+      table.className = 'sec-table';
+      const tbody = document.createElement('tbody');
+
+      let doneDueShown = false;
+
+      (rows || []).forEach(row => {
+        if (isEmptyRow(row) || isHeaderLikeRow(row)) return;
+
+        const sno = String(row[0] ?? '').trim();
+        const item = String(row[1] ?? '').trim();
+        const val3 = String(row[2] ?? '').trim();
+        const val4 = String(row[3] ?? '').trim();
+
+        if (isInspection && !doneDueShown && (val3.toUpperCase() === 'DONE' || val4.toUpperCase() === 'DUE')) {
+          const hdr = document.createElement('tr');
+          hdr.className = 'sub-hdr';
+          hdr.innerHTML = `<th colspan="2"></th><th>DONE</th><th>DUE</th>`;
+          tbody.appendChild(hdr);
+          doneDueShown = true;
+          return;
         }
 
-        // रो जोड़ने और राउंडेड कॉर्नर देने वाला जनरल फंक्शन
-        function appendRowWithRoundedCorners(tableElement, rowData, isMerge3and4 = false, isOccupancyMonth = false, isInspectionTable = false) {
-            let tr = document.createElement('tr');
-            let validCells = rowData.filter(cell => cell !== "");
-            
-            if (isMerge3and4 && validCells.length === 3) {
-                rowData.forEach((cellData, cellIndex) => {
-                    if (cellData !== "") {
-                        let td = document.createElement('td');
-                        if (isInspectionTable && (cellIndex === 2 || cellIndex === 3)) {
-                            td.textContent = formatDate(cellData, 'dd-mm-yyyy');
-                        } else {
-                            td.textContent = cellData;
-                        }
-                        if (cellIndex === 2) {
-                            td.setAttribute('colspan', '2'); 
-                        }
-                        tr.appendChild(td);
-                    }
-                });
-            } else {
-                rowData.forEach((cellData, cellIndex) => {
-                    let td = document.createElement('td');
-                    if (isOccupancyMonth && cellIndex === 2) {
-                        td.textContent = formatDate(cellData, 'mmm-yyyy');
-                    } else if (isInspectionTable && (cellIndex === 2 || cellIndex === 3)) {
-                        td.textContent = formatDate(cellData, 'dd-mm-yyyy');
-                    } else {
-                        td.textContent = cellData;
-                    }
-                    tr.appendChild(td);
-                });
-            }
-
-            let tds = tr.querySelectorAll('td');
-            if (tds.length > 0) {
-                let lastTd = tds[tds.length - 1];
-                lastTd.style.borderTopRightRadius = '6px';
-                lastTd.style.borderBottomRightRadius = '6px';
-            }
-
-            tableElement.appendChild(tr);
+        const tr = document.createElement('tr');
+        if (isInspection && (doneDueShown || val4 !== '')) {
+          tr.innerHTML = `
+            <td class="sno">${sno}</td>
+            <td class="item">${item}</td>
+            <td class="desc">${val3}</td>
+            <td class="desc">${val4}</td>
+          `;
+        } else {
+          const merged = val4 !== '' ? `${val3} | ${val4}` : val3;
+          tr.innerHTML = `
+            <td class="sno">${sno}</td>
+            <td class="item">${item}</td>
+            <td colspan="2" class="desc">${merged.replace(/\n/g, '<br>')}</td>
+          `;
         }
+        tbody.appendChild(tr);
+      });
 
-        fetch(scriptURL)
-            .then(response => response.json())
-            .then(data => {
-                let sheetTable = document.getElementById('sheetTable');
-                if (data.overview) {
-                    data.overview.forEach(row => {
-                        if (row.some(cell => cell !== "")) {
-                            appendRowWithRoundedCorners(sheetTable, row);
-                        }
-                    });
-                }
+      table.appendChild(tbody);
+      card.appendChild(table);
+      return card;
+    }
 
-                let occupancyTable = document.getElementById('occupancyTable');
-                if (data.occupancy) {
-                    data.occupancy.forEach((row, index) => {
-                        if (row.some(cell => cell !== "")) {
-                            let isMonthRow = (index === 0);
-                            appendRowWithRoundedCorners(occupancyTable, row, false, isMonthRow);
-                        }
-                    });
-                }
+    async function loadOverviewData() {
+      const wrap = document.getElementById('sectionsWrap');
+      const status = document.getElementById('status');
 
-                let monthlyTable = document.getElementById('monthlyAvrageMealsTable');
-                if (data.monthly) {
-                    data.monthly.forEach(row => {
-                        if (row.some(cell => cell !== "")) {
-                            appendRowWithRoundedCorners(monthlyTable, row);
-                        }
-                    });
-                }
-               
-                let inspectionDuesDate = document.getElementById('inspectionDuesDate');
-                if (data.inspection) {
-                    data.inspection.forEach(rows => {
-                        if (rows.some(cell => cell !== "")) {
-                            appendRowWithRoundedCorners(inspectionDuesDate, rows, true, false, true);
-                        }
-                    });
-                }
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { redirect: 'follow' });
+        const data = await res.json();
 
-                let rightTable = document.getElementById('rightTable');
-                if (data.rightTable) {
-                    data.rightTable.forEach(row => {
-                        if (row.some(cell => cell !== "")) {
-                            appendRowWithRoundedCorners(rightTable, row, true);
-                        }
-                    });
-                }
+        wrap.innerHTML = '';
+        wrap.appendChild(createSectionCard('OVERVIEW', data.overview));
+        wrap.appendChild(createSectionCard('OCCUPANCY DETAILS', data.occupancy));
+        wrap.appendChild(createSectionCard('MONTHLY AVERAGE MEALS', data.monthly));
+        wrap.appendChild(createSectionCard('INSPECTION & DUES DATE', data.inspection, true));
+        wrap.appendChild(createSectionCard('AMENITIES & FACILITIES', data.rightTable));
+        wrap.appendChild(createSectionCard('CONTACT NO.', data.rightTable2));
 
-                let rightTable2 = document.getElementById('rightTable2');
-                if (data.rightTable2) {
-                    data.rightTable2.forEach(row => {
-                        if (row.some(cell => cell !== "")) {
-                            appendRowWithRoundedCorners(rightTable2, row, true);
-                        }
-                    });
-                }
-            })
-            .catch(error => console.error('Error fetching sheet data:', error));
-    </script>
+        status.textContent = 'Synced with OVERVIEW sheet';
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'Unable to load OVERVIEW data from Apps Script.';
+      }
+    }
 
+    loadOverviewData();
+  </script>
 </body>
 </html>
